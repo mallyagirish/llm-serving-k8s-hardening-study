@@ -1,6 +1,6 @@
 # Related Work and Novelty Positioning
 
-**Status:** Structured scan with a verified expansion pass completed 2026-11-11: every citation below was checked against its publisher/arXiv/Zenodo record, and the closest overlapping work (including industry grey literature) is integrated. This is still not a full systematic database review — §7 records what remains before submission. Search details: `docs/LITERATURE_SEARCH_LOG.md`.
+**Status:** Structured scan with a verified expansion pass completed 2026-11-11, plus a full database pass with hit counts completed 2026-11-12–13 (see §7): every citation below was checked against its publisher/arXiv/Zenodo record, and the closest overlapping work (including industry grey literature) is integrated. Search details: `docs/LITERATURE_SEARCH_LOG.md`.
 
 ## 1. Directly related LLM-serving security research
 
@@ -171,25 +171,27 @@ Do not claim:
 - that a declared MIG/GPU configuration proves tenant isolation is achieved (MIGraine 2026 shows it does not);
 - that public examples represent production deployments.
 
-## 7. Required systematic review before submission
+## 7. Systematic database review — completed 2026-11-12–13
 
 **Done 2026-11-11:** a targeted expansion pass over web search, publisher pages, Crossref, arXiv, USENIX, and Zenodo — every citation in this document verified against its primary record, nine additional works integrated (Hou et al.; Rahman et al. TOSEM 2023; Zhang et al. TSE 2026; Krieger et al.; Shamim et al. FSE 2025; KubeCap; GRIEF; MIGraine; Sorami 2026), one factual error corrected (50, not 505, vulnerabilities in *Security in the Wild*), and two negative results recorded (no peer-reviewed configuration-level LLM-serving prevalence study; no academic Ray-exposure study). Queries and outcomes: `docs/LITERATURE_SEARCH_LOG.md`.
 
-**Still required before submission:** the full database pass with hit counts, which the web-search interface used for the expansion pass does not report. Search ACM Digital Library, IEEE Xplore, SpringerLink, USENIX, arXiv, and relevant cloud-native/LLM security venues. Record:
-- exact database and date;
-- full query string;
-- result count;
-- inclusion/exclusion criteria;
-- screening decisions and reasons;
-- all directly overlapping studies.
+**Done 2026-11-12–13 — database pass with hit counts (closes the pre-submission item):** direct searches on ACM Digital Library, IEEE Xplore, SpringerLink, arXiv, and a USENIX title screen. Exact queries, dates, URLs, and first-page screening are in `docs/LITERATURE_SEARCH_LOG.md` ("Database pass — partial" and "Database pass — continuation").
 
-Suggested query families:
-- Kubernetes LLM inference deployment security;
-- vLLM/TGI/SGLang/Ollama Kubernetes hardening;
-- LLM serving endpoint authentication and gateway security;
-- Kubernetes GPU multi-tenancy and model-cache security;
-- Helm chart security misconfiguration empirical study;
-- Kubernetes configuration static analysis and prevalence;
-- LLM-assisted infrastructure-as-code repair and regression.
+| Database | Query | Hits | Closest hit / outcome |
+|---|---|---|---|
+| ACM Digital Library | `"LLM serving" Kubernetes security` | 74 | Multi-tenant Kubernetes/AI paper — not manifest configuration prevalence |
+| ACM Digital Library | `(KServe OR LLMInferenceService) Helm chart security` (grouped re-run) | 8 | "SuperSONIC: Cloud-Native Infrastructure for ML Inferencing" (PEARC '25) — infrastructure, not Helm-chart security configuration; other 7 hits are proceedings volumes. (The ungrouped first run returned 32 with off-topic hits — do not cite.) |
+| IEEE Xplore | `"LLM serving" Kubernetes security` | 0 | No results |
+| IEEE Xplore | `KServe Helm chart security` | 0 | No results |
+| IEEE Xplore | `"LLM inference" Kubernetes security` (broader variant) | 0 | No results |
+| SpringerLink | `"LLM serving" Kubernetes security` | 13 | Book chapters on LLM security/deployment generally — no Kubernetes manifest/Helm prevalence study |
+| SpringerLink | `KServe Helm chart security` | 4 | All off-topic book chapters |
+| arXiv (all fields) | `"LLM serving" Kubernetes security` | 0 | No results |
+| arXiv (all fields) | `KServe Helm chart security` | 0 | No results |
+| USENIX site search | `LLM serving Kubernetes security` | count not rendered | Negative title screen only (JS-rendered, no count exposed); closest hit a SREcon26 multi-tenant Kubernetes/Kyverno talk — not LLM serving, not configuration prevalence |
 
-If a substantially similar configuration-level LLM-serving study exists, revise the contribution rather than forcing a novelty claim.
+**Outcome:** across all five databases, no directly on-topic rival surfaced — no peer-reviewed, configuration-level prevalence study of LLM-serving security on Kubernetes. The novelty claim stands as re-anchored against Sorami 2026 (industry grey literature; §2 and §5): the contribution is the LLM-serving-domain corpus, the eligibility/dedup procedure, and the explicit U/NA reference labels — not a claim to be the first empirical study of LLM-service security or of Kubernetes misconfiguration in general.
+
+**Limits to state in the manuscript:** hit counts are totals each site displayed on 2026-11-12–13 and change as databases update; zeros mean no record matched those exact strings, not that no paper touches the broader topic under different wording; the USENIX leg has no hit count (title screen only); screening was by the author, with no independent screener (author decision, 2026-11-11). Re-check for studies published or made available after 2026-11-13 before final submission.
+
+**Still open for the manuscript (author approval at packaging):** fold the counts above into the manuscript's methods/limitations (§3 / §7 of `docs/MANUSCRIPT_DRAFT.md` — the [AUTHOR ACTION] at line 77 and submission-blocking item 7). Manuscript untouched by this edit.

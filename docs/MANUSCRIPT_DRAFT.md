@@ -1,5 +1,9 @@
 # Security-Relevant Configuration Patterns in Public Kubernetes-Based LLM Inference Stacks: A Reproducible Empirical Study
 
+**Girish Mallya**
+Independent Researcher, Bellevue, WA, USA
+Corresponding author: girishm60@gmail.com
+
 **Manuscript status:** Working draft v0.1 — 11 November 2026  
 **Target genre:** Empirical software engineering / systems security  
 **Study repository:** https://github.com/mallyagirish/llm-serving-k8s-hardening-study  
@@ -19,7 +23,7 @@ A conservative scanner implemented 13 of the 28 rules. Against the pre-adjudicat
 
 The study contributes a pinned LLM-inference configuration corpus, an evidence-oriented 28-rule assessment framework, and a reproducible characterization that makes applicability and uncertainty explicit. The results should be interpreted as properties of a selected public configuration corpus, not as estimates of production deployment security or proof of exploitability.
 
-**Keywords:** Kubernetes; LLM inference; configuration security; Helm; empirical study; static analysis; GPU serving; security misconfiguration
+**Keywords:** Kubernetes; LLM inference; configuration security; Helm; empirical study; security misconfiguration
 
 ---
 
@@ -66,7 +70,7 @@ Two further results bound what static configuration analysis can claim. Hou et a
 
 ### 2.2 Kubernetes and Helm configuration security
 
-Shamim et al. study community-prescribed Kubernetes security configurations, examining configuration files and static analysis tools [5]. Their work provides a general Kubernetes baseline and highlights limitations in the coverage and accuracy of existing tools. Minna et al. examine 4,961 Helm chart templates using security analyzers and evaluate LLM-generated fixes [6]. They report that remediation quality depends on context and that generated changes can break unrelated configuration. Ghorab et al. study developer-reported Kubernetes misconfigurations and LLM-assisted remediation [7]. Ye et al. introduce LLMSecConfig, combining static analysis, prompting, and retrieval-augmented generation to repair container-orchestrator configuration [8]. The canonical predecessor is Rahman et al.'s study of 2,039 open-source manifests across 92 repositories, which derives 11 misconfiguration categories and the SLI-KUBE linter [11]; Zhang et al. catalog 719 configuration defects and show that general-purpose scanners agree poorly with human-labeled ground truth (average precision and recall ≤ 0.28 across eight tools) [12]. Krieger et al. show that the hardening guidance itself is inconsistent across eight standards and ten scanners [17], which motivates evidence-graded rules rather than deference to any single benchmark; and KubeCap finds capability configuration absent in 74.67% of general Kubernetes projects [15], the background rate for capability-related findings.
+Shamim et al. study community-prescribed Kubernetes security configurations, examining configuration files and static analysis tools [5]. Their work provides a general Kubernetes baseline and highlights limitations in the coverage and accuracy of existing tools. Minna et al. examine 4,961 Helm chart templates using security analyzers and evaluate LLM-generated fixes [6]. They report that remediation quality depends on context and that generated changes can break unrelated configuration. Ghorab et al. study developer-reported Kubernetes misconfigurations and LLM-assisted remediation [7]. Ye et al. introduce LLMSecConfig, combining static analysis, prompting, and retrieval-augmented generation to repair container-orchestrator configuration [8]. Runtime-informed hardening is also explored: KubeGuard combines Kubernetes manifests with audit, network-flow, and provenance logs to generate least-privilege Roles, NetworkPolicies, and Deployments for generic microservices [19]. The canonical predecessor is Rahman et al.'s study of 2,039 open-source manifests across 92 repositories, which derives 11 misconfiguration categories and the SLI-KUBE linter [11]; Zhang et al. catalog 719 configuration defects and show that general-purpose scanners agree poorly with human-labeled ground truth (average precision and recall ≤ 0.28 across eight tools) [12]. Krieger et al. show that the hardening guidance itself is inconsistent across eight standards and ten scanners [17], which motivates evidence-graded rules rather than deference to any single benchmark; and KubeCap finds capability configuration absent in 74.67% of general Kubernetes projects [15], the background rate for capability-related findings.
 
 These studies rule out broad novelty claims around generic Kubernetes misconfiguration detection, Helm chart scanning, or LLM-based repair. The present work differs in its sampling frame and assessment target: public artifacts specifically associated with LLM inference serving, including serving-specific workload identity and rules involving inference APIs, model/cache paths, GPU resources, and distributed serving components. We treat this distinction as a scope contribution, not proof that no prior work has examined any of these individual controls.
 
@@ -74,7 +78,7 @@ These studies rule out broad novelty claims around generic Kubernetes misconfigu
 
 The closest studies operate at different layers: deployed endpoint measurement [1, 10], reported software vulnerabilities [2], model-loading framework vulnerabilities [3], GPU data isolation [4], and general Kubernetes/Helm configuration analysis [5–8, 11, 12]. The closest overlap overall is an industry technical report that renders 15 official AI-serving Helm charts and scores their default security posture [16]; it differs from the present work in corpus construction (15 vendor charts at defaults, vs. 105 pinned bundles with workload-level eligibility and deduplication), in labeling (a binary check matrix, vs. four-valued reference labels), and in evaluation (raw scanner failure counts, vs. scanner agreement measured against reference labels). In the verified literature search completed in November 2026, we did not identify a peer-reviewed study that combines a pinned public corpus of LLM-inference Kubernetes artifacts with explicit workload eligibility, a four-valued evidence scheme, project-clustered prevalence reporting, and a scanner comparison against reference labels.
 
-**[AUTHOR ACTION]** Complete and document the systematic database search (ACM Digital Library, IEEE Xplore, SpringerLink, USENIX, arXiv) with exact queries, dates, result counts, and screening decisions. The November 2026 expansion pass verified every citation and integrated the closest work, but the web interface used does not report database hit counts. Re-check for studies published or made available after that pass.
+We searched five databases on 12–13 November 2026 for a peer-reviewed, configuration-level prevalence study of LLM-serving security on Kubernetes: ACM Digital Library, IEEE Xplore, SpringerLink, arXiv, and the USENIX proceedings site. Two query pairs were used throughout ("LLM serving" Kubernetes security; KServe / LLMInferenceService Helm chart security, with a grouped re-run on ACM). ACM returned 74 and 8 records; SpringerLink 13 and 4; IEEE Xplore returned no records for either query (nor for the broader "LLM inference" Kubernetes security variant); arXiv returned no records for either query; the USENIX site search renders no hit count, so that leg is a negative title screen only. First-page titles were inspected for every query. No directly on-topic rival surfaced. Hit counts are point-in-time totals and change as databases update; zeros mean no record matched those exact strings, not that no paper touches the broader topic under different wording. Screening was by the author; no independent screener was used.
 
 ## 3. Study Design and Method
 
@@ -86,7 +90,7 @@ The primary analysis contains 105 bundles selected as in-scope LLM inference con
 
 The corpus includes artifacts associated with vLLM, KServe, KubeRay/Ray Serve, TGI, Ollama, SGLang, LiteLLM, and related serving infrastructure. The corpus snapshot was collected on 28 October 2026 and is pinned in `corpus/SOURCES.lock.json`.
 
-**[AUTHOR ACTION]** Add a reproducible corpus-flow figure showing 202 collected inputs, parseability exceptions, primary/supporting/excluded strata, and the final 105 primary bundles. Verify every stratum count against the committed eligibility artifact and explain any source entries that contributed no primary bundles.
+**[AUTHOR ACTION — partially resolved 2026-11-17]** The corpus-flow figure has been added as Figure 1 (§4.1; `paper/corpus-flow.pdf`), with every stratum count verified against the committed eligibility artifact (202 = 105 primary + 71 supporting + 19 non-LLM + 7 unparseable). Still open: explain any source entries that contributed no primary bundles.
 
 ### 3.2 Rule catalog
 
@@ -152,42 +156,66 @@ The pinned Phase 2 snapshot contains 202 bundles from 27 source entries. After p
 
 The assessment matrix contains 105 × 28 = 2,940 bundle–rule labels. In the frozen author-validated reference set, 647 labels are PRESENT, 738 ABSENT, 697 U, and 858 NA. U represents 23.71% of all bundle–rule labels. Among non-NA labels, U represents 33.48% (697/(647 + 738 + 697)). These denominators answer different questions and should not be conflated.
 
+The 105 primary bundles come from 10 upstream project clusters, heavily concentrated in two families (Table 2). By artifact kind, the primary bundles are 61 manifests, 28 Helm-values overlays, and 16 Helm-default renders.
+
+**Table 2. Primary bundles by upstream project cluster**
+
+| Upstream project cluster | Primary bundles | Share of 105 |
+|---|---:|---:|
+| kserve/kserve | 53 | 50.5% |
+| vllm-project/production-stack | 30 | 28.6% |
+| otwld/ollama-helm | 6 | 5.7% |
+| infracloud/charts | 4 | 3.8% |
+| ray-project/kuberay | 4 | 3.8% |
+| BerriAI/litellm | 2 | 1.9% |
+| Project-HAMi/HAMi | 2 | 1.9% |
+| sgl-project/sglang | 2 | 1.9% |
+| opea-project/charts/tgi | 1 | 1.0% |
+| shalb/charts | 1 | 1.0% |
+| **Total (10 clusters)** | **105** | **100%** |
+
+Corpus flow, reconciled against the canonical eligibility review (`corpus/eligibility_review.csv`) and the pinned lockfile: 202 bundles in the lockfile (27 sources), of which 7 were excluded as unparseable (6 unrendered Helm fragments + 1 invalid non-LLM sample), leaving 195 parseable bundles — 105 include_primary (labelled, 2,940 labels), 71 include_supporting (platform/GPU-sharing examples, not labelled as primary), and 19 exclude_non_llm. Check: 105 + 71 + 19 + 7 = 202. The corpus flow is shown in Figure 1.
+
+![Figure 1. Corpus flow.](../paper/corpus-flow.png)
+
+**Figure 1. Corpus flow.** Of 202 collected bundles (154 manifests, 28 Helm values overlays, 20 Helm default renders) from 27 source entries (snapshot 28 October 2026), 7 were unparseable, leaving 195 parseable bundles. Eligibility review assigned 105 as primary (61 manifests, 28 Helm values overlays, 16 Helm default renders), 71 as supporting, and 19 as excluded (non-LLM). Each primary bundle was assessed against all 28 rules, yielding 2,940 bundle–rule labels (frozen v2: 647 PRESENT, 738 ABSENT, 697 U, 858 NA).
+
 ### 4.2 Rule-level configuration patterns and assessability
 
-Table 1 reports the frozen four-valued outcomes for all 28 rules. Prevalence is PRESENT/(PRESENT + ABSENT); a dash denotes a non-estimable rule with no assessable binary observations.
+Table 1 reports the frozen four-valued outcomes for all 28 rules. Prevalence is PRESENT/(PRESENT + ABSENT); a dash denotes a non-estimable rule with no assessable binary observations. U-share is U/(PRESENT + ABSENT + U), i.e. uncertainty among applicable bundles. Applicability is (105 − NA)/105. The last column counts the project clusters with at least one PRESENT label for the rule.
 
 **Table 1. Rule-level outcomes in the frozen 105-bundle reference set**
 
-| Rule | PRESENT | ABSENT | U | NA | Assessable | Prevalence |
-|---|---:|---:|---:|---:|---:|---:|
-| AUTH-01 | 51 | 3 | 45 | 6 | 54 | 94.4% |
-| AUTH-02 | 0 | 0 | 99 | 6 | 0 | — |
-| AUTH-03 | 0 | 0 | 99 | 6 | 0 | — |
-| AUTH-04 | 0 | 0 | 99 | 6 | 0 | — |
-| AUTH-05 | 1 | 0 | 0 | 104 | 1 | 100.0% |
-| GPU-01 | 0 | 57 | 30 | 18 | 57 | 0.0% |
-| GPU-02 | 0 | 0 | 67 | 38 | 0 | — |
-| GPU-03 | 2 | 88 | 0 | 15 | 90 | 2.2% |
-| NET-01 | 2 | 44 | 33 | 26 | 46 | 4.3% |
-| NET-02 | 80 | 0 | 0 | 25 | 80 | 100.0% |
-| NET-03 | 0 | 1 | 0 | 104 | 1 | 0.0% |
-| NET-04 | 1 | 36 | 58 | 10 | 37 | 2.7% |
-| NET-05 | 2 | 90 | 0 | 13 | 92 | 2.2% |
-| OBS-01 | 2 | 47 | 31 | 25 | 49 | 4.1% |
-| RES-01 | 51 | 27 | 14 | 13 | 78 | 65.4% |
-| RES-02 | 22 | 0 | 0 | 83 | 22 | 100.0% |
-| RES-03 | 27 | 56 | 7 | 15 | 83 | 32.5% |
-| SEC-01 | 0 | 105 | 0 | 0 | 105 | 0.0% |
-| SEC-02 | 2 | 97 | 0 | 6 | 99 | 2.0% |
-| SEC-03 | 0 | 30 | 50 | 25 | 30 | 0.0% |
-| STOR-01 | 0 | 0 | 30 | 75 | 0 | — |
-| STOR-02 | 2 | 15 | 20 | 68 | 17 | 11.8% |
-| STOR-03 | 0 | 2 | 0 | 103 | 2 | 0.0% |
-| WL-01 | 77 | 13 | 0 | 15 | 90 | 85.6% |
-| WL-02 | 88 | 2 | 0 | 15 | 90 | 97.8% |
-| WL-03 | 77 | 13 | 0 | 15 | 90 | 85.6% |
-| WL-04 | 78 | 12 | 0 | 15 | 90 | 86.7% |
-| WL-05 | 82 | 0 | 15 | 8 | 82 | 100.0% |
+| Rule | PRESENT | ABSENT | U | NA | Assessable | Prevalence | U-share | Applicability | Clusters with ≥1 PRESENT |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| AUTH-01 | 51 | 3 | 45 | 6 | 54 | 94.4% | 45.5% | 94.3% | 9/10 |
+| AUTH-02 | 0 | 0 | 99 | 6 | 0 | — | 100.0% | 94.3% | 0/10 |
+| AUTH-03 | 0 | 0 | 99 | 6 | 0 | — | 100.0% | 94.3% | 0/10 |
+| AUTH-04 | 0 | 0 | 99 | 6 | 0 | — | 100.0% | 94.3% | 0/10 |
+| AUTH-05 | 1 | 0 | 0 | 104 | 1 | 100.0% | 0.0% | 1.0% | 1/10 |
+| GPU-01 | 0 | 57 | 30 | 18 | 57 | 0.0% | 34.5% | 82.9% | 0/10 |
+| GPU-02 | 0 | 0 | 67 | 38 | 0 | — | 100.0% | 63.8% | 0/10 |
+| GPU-03 | 2 | 88 | 0 | 15 | 90 | 2.2% | 0.0% | 85.7% | 2/10 |
+| NET-01 | 2 | 44 | 33 | 26 | 46 | 4.3% | 41.8% | 75.2% | 1/10 |
+| NET-02 | 80 | 0 | 0 | 25 | 80 | 100.0% | 0.0% | 76.2% | 10/10 |
+| NET-03 | 0 | 1 | 0 | 104 | 1 | 0.0% | 0.0% | 1.0% | 0/10 |
+| NET-04 | 1 | 36 | 58 | 10 | 37 | 2.7% | 61.1% | 90.5% | 1/10 |
+| NET-05 | 2 | 90 | 0 | 13 | 92 | 2.2% | 0.0% | 87.6% | 2/10 |
+| OBS-01 | 2 | 47 | 31 | 25 | 49 | 4.1% | 38.8% | 76.2% | 1/10 |
+| RES-01 | 51 | 27 | 14 | 13 | 78 | 65.4% | 15.2% | 87.6% | 10/10 |
+| RES-02 | 22 | 0 | 0 | 83 | 22 | 100.0% | 0.0% | 21.0% | 5/10 |
+| RES-03 | 27 | 56 | 7 | 15 | 83 | 32.5% | 7.8% | 85.7% | 3/10 |
+| SEC-01 | 0 | 105 | 0 | 0 | 105 | 0.0% | 0.0% | 100.0% | 0/10 |
+| SEC-02 | 2 | 97 | 0 | 6 | 99 | 2.0% | 0.0% | 94.3% | 1/10 |
+| SEC-03 | 0 | 30 | 50 | 25 | 30 | 0.0% | 62.5% | 76.2% | 0/10 |
+| STOR-01 | 0 | 0 | 30 | 75 | 0 | — | 100.0% | 28.6% | 0/10 |
+| STOR-02 | 2 | 15 | 20 | 68 | 17 | 11.8% | 54.1% | 35.2% | 1/10 |
+| STOR-03 | 0 | 2 | 0 | 103 | 2 | 0.0% | 0.0% | 1.9% | 0/10 |
+| WL-01 | 77 | 13 | 0 | 15 | 90 | 85.6% | 0.0% | 85.7% | 9/10 |
+| WL-02 | 88 | 2 | 0 | 15 | 90 | 97.8% | 0.0% | 85.7% | 9/10 |
+| WL-03 | 77 | 13 | 0 | 15 | 90 | 85.6% | 0.0% | 85.7% | 9/10 |
+| WL-04 | 78 | 12 | 0 | 15 | 90 | 86.7% | 0.0% | 85.7% | 9/10 |
+| WL-05 | 82 | 0 | 15 | 8 | 82 | 100.0% | 15.5% | 92.4% | 10/10 |
 
 The authentication results for AUTH-02, AUTH-03, and AUTH-04 are non-estimable, not zero-prevalence results. Static Kubernetes artifacts generally do not reveal the full route-level behavior of application middleware or external gateways. The 99 U and six NA outcomes for each rule should therefore not be interpreted as evidence that authentication controls are absent. AUTH-01 is assessable in 54 bundles; 51 were PRESENT and three ABSENT, while 45 were uncertain and six not applicable.
 
@@ -204,7 +232,7 @@ For SEC-01, no in-scope secret-like literal was identified in this reference pas
 
 The scanner implements 13 of the 28 rules. Across 989 assessable bundle–rule units, the primary pre-adjudication comparison produced 487 TP, one FP, three FN, and 498 TN.
 
-**Table 2. Primary scanner comparison**
+**Table 3. Primary scanner comparison**
 
 | Metric | Result |
 |---|---:|
@@ -229,7 +257,7 @@ The four scanner disagreements were reviewed separately against source manifests
 
 The project-cluster bootstrap produced the following exploratory 95% percentile intervals for the primary scanner comparison.
 
-**Table 3. Project-cluster bootstrap intervals for pooled scanner metrics**
+**Table 4. Project-cluster bootstrap intervals for pooled scanner metrics**
 
 | Metric | Point estimate | 95% project-bootstrap interval |
 |---|---:|---:|
@@ -311,6 +339,12 @@ We presented an empirical study of security-relevant configuration patterns in p
 
 The scanner agrees closely with the pre-adjudication author-validated reference labels for its 13 implemented rules on this corpus, but this result is a development-stage comparison rather than external validation. Project-level concentration, limited cluster count, single-author validation, and the absence of a held-out corpus constrain interpretation. The main conclusion is therefore not that public LLM-serving deployments are insecure or secure at a particular rate, but that reproducible assessment requires explicit workload scope, rule-specific evidence, and a disciplined distinction between observed configuration, uncertainty, and runtime security claims.
 
+## Data and Artifact Availability
+
+The artifacts supporting this study are publicly available in the project repository at https://github.com/mallyagirish/llm-serving-k8s-hardening-study under the Apache License 2.0. The repository contains the complete corpus snapshot used in the analysis (202 configuration bundles rendered or copied from 27 pinned public sources, collected on 28 October 2026 and recorded with per-source version pins in `corpus/SOURCES.lock.json`), the 28-rule catalog (`rules/catalog.json`, with definitions in `docs/PHASE1_RULES_AND_CORPUS.md`), the eligibility record for all 202 inputs (`corpus/eligibility_review.csv`, identical copy at `results/bundle_eligibility_review.csv`), the frozen reference labels (`results/labels/reference_labels_author_validated_v2.csv`; 2,940 bundle–rule rows with a SHA-256 sidecar, plus the adjudication history in `results/labels/author_adjudication_history.csv`), and the full analysis pipeline (corpus validation, scanner, inventory, and evaluation scripts in `scripts/`, with unit tests in `tests/` and a continuous-integration workflow that regenerates the evaluation outputs). The labeling protocol is documented in `docs/LABELING_GUIDE.md` and the label provenance in `docs/REFERENCE_LABEL_VALIDATION.md`. Upon acceptance, a frozen snapshot of the repository (release `[release tag]`) will be archived at `[archive, e.g., Zenodo]` and the persistent identifier cited here: `[DOI to be inserted]`. Until then, the version of record is the repository at commit `[commit hash]`.
+
+Two scope notes. First, the large upstream chart clones under `corpus/charts/` are not committed; the corpus is recreated exactly from the lockfile with `scripts/fetch_and_render.sh`. The configuration bundles themselves are third-party public artifacts and remain under their respective upstream licenses; the Apache License 2.0 covers this study's own code, labels, and documentation. Second, the reference labels were produced by an AI-assisted first pass and validated by the author for all 2,940 entries (single-author validation; no independent second annotation was performed), as recorded in `docs/REFERENCE_LABEL_VALIDATION.md`.
+
 ---
 
 ## References
@@ -351,15 +385,17 @@ The scanner agrees closely with the pre-adjudication author-validated reference 
 
 [18] S. I. Shamim, H. Hu, and A. Rahman, “Dynamic Application Security Testing for Kubernetes Deployment: An Experience Report from Industry,” in *Proceedings of the 33rd ACM International Conference on the Foundations of Software Engineering (FSE '25)*, 2025. doi: [10.1145/3696630.3728573](https://doi.org/10.1145/3696630.3728573).
 
+[19] O. Sgan Cohen, E. Malul, Y. Meidan, D. Mimran, Y. Elovici, and A. Shabtai, “KubeGuard: LLM-Assisted Kubernetes Hardening via Configuration Files and Runtime Logs Analysis,” arXiv:2509.04191, 2025. https://arxiv.org/abs/2509.04191
+
 ---
 
 ## Submission-blocking author actions
 
 1. **Resolve RES-02.** — **Resolved 2026-11-11.** The author extended the predicate (guide v0.5): Ray Serve application-level autoscaling in serveConfigV2 qualifies as scaling under the PDB rule. One label changed (NA → PRESENT); guide, adjudication history, the v2 frozen set, and all derived results in this draft were updated. See `docs/RES02_RAY_SERVE_DECISION.md`.
-2. **Verify corpus flow.** Generate a flow diagram and reconcile all inclusion/exclusion counts against the canonical eligibility CSV and lockfile.
-3. **Add source/project tables.** Report the 10 primary project clusters and their bundle counts, plus source-type and serving-stack breakdowns where supported.
-4. **Audit prevalence tables.** Generate a complete 28-rule table from the frozen label file, including denominators, U rate, applicability, and project-stratified counts. Table 1 above is illustrative, not a complete result table.
-5. **Add artifact availability statement.** Identify exactly which corpus inputs can be redistributed, how to reproduce restricted/unavailable inputs, and the immutable commit/release corresponding to the manuscript.
+2. **Verify corpus flow.** — **Counts reconciled 2026-11-13** against `corpus/eligibility_review.csv` and the lockfile (202 = 105 primary + 71 supporting + 19 non-LLM + 7 unparseable; see §4.1). The flow-diagram graphic was drawn on 2026-11-17 and appears as Figure 1 in §4.1 (`paper/corpus-flow.pdf`).
+3. **Add source/project tables.** — **Folded into §4.1 on 2026-11-13** (Table 2: 10 project clusters; artifact-kind breakdown 61 manifest / 28 Helm-values / 16 Helm-default). All counts recomputed from the frozen v2 label file and the eligibility CSV; pending author review.
+4. **Audit prevalence tables.** — **Done 2026-11-13.** Table 1 was regenerated from the frozen v2 label file with U-share, applicability, and per-rule project-cluster counts; all 28 rows, totals (647/738/697/858 = 2,940), and cluster counts recomputed and matching. Pending author review.
+5. **Add artifact availability statement.** Identify exactly which corpus inputs can be redistributed, how to reproduce restricted/unavailable inputs, and the immutable commit/release corresponding to the manuscript. — **Statement integrated 2026-11-17** as the Data and Artifact Availability section after §7, covering redistribution scope and the reproduction route for uncommitted inputs. Remaining at submission: fill in the `[release tag]`, `[archive, e.g., Zenodo]`, `[DOI to be inserted]`, and `[commit hash]` placeholders.
 6. **Independent validation.** — **Closed by author decision, 2026-11-11: no second annotator will be sought for this submission.** The labels are described throughout as AI-assisted and author-validated (single-author validation; no inter-rater reliability claimed). A turnkey second-annotator packet exists in `results/second_rater/` and is retained unused; do not describe independent annotation as having occurred or as planned.
-7. **Systematic related-work review.** — **Substantially advanced 2026-11-11:** the expansion pass verified every citation, corrected one factual error, and integrated the nine closest additional works (see `docs/RELATED_WORK_AND_NOVELTY.md` and `docs/LITERATURE_SEARCH_LOG.md`). Remaining: the database searches with recorded hit counts; screening is by the author (no independent screener — see item 6).
-8. **Journal/conference formatting.** Select a target venue only after the evidence and novelty positioning are finalized; adapt length, reference style, and artifact-evaluation requirements.
+7. **Systematic related-work review.** — **Database pass completed 2026-11-12–13** (ACM, SpringerLink, arXiv, IEEE, USENIX; hit counts in `docs/RELATED_WORK_AND_NOVELTY.md` §7 and `docs/LITERATURE_SEARCH_LOG.md`); no on-topic rival found. The search is documented in §2.3. Remaining: re-check for studies published or made available after 2026-11-13 before final submission. Screening is by the author (no independent screener — see item 6).
+8. **Journal/conference formatting.** Select a target venue only after the evidence and novelty positioning are finalized; adapt length, reference style, and artifact-evaluation requirements. — **JSS formatting pass applied 2026-11-17:** structure checked against JSS/Elsevier expectations (title, abstract, keywords, numbered sections, numbered references), Figure 1 referenced in §4.1, and the Data and Artifact Availability section added. Venue track (regular JSS vs. RASE special issue) not yet selected; highlights, the author/affiliation block, and conversion to the submission template remain open.

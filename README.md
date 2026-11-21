@@ -105,7 +105,7 @@ The Phase 3 pipeline is under active validation on branch `research/phase3-empir
 - The lockfile contains 202 bundle entries from 27 sources; all 202 paths are tracked.
 - 195 bundles parse as standalone YAML. Seven inputs are explicitly recorded in `corpus/parse_exceptions.json` (six unrendered Helm fragments and one invalid non-LLM sample) and excluded from static YAML scanning.
 - The 195 parseable bundles contain 617 YAML documents. These are inventory counts, not independent deployments.
-- The 27 lockfile source entries group into 11 upstream project clusters. The current resource-aware triage proposes 102 primary candidates, 86 supporting candidates, 7 unclear bundles, and 7 parse exclusions; all decisions remain pending human review.
+- The 27 lockfile source entries group into 10 upstream project clusters. The eligibility review is complete and frozen: 105 primary bundles, 71 supporting bundles, 19 bundles excluded as non-LLM, and 7 parse exclusions (105 + 71 + 19 + 7 = 202). Reference labels for the 105 primary bundles are frozen in `results/labels/reference_labels_author_validated_v2.csv` (2,940 bundle–rule labels: 647 PRESENT, 738 ABSENT, 697 U, 858 NA).
 - See [Phase 3 screening progress](docs/SCREENING_PROGRESS.md) for project-level counts and next gates.
 - The conservative scanner currently emits candidates for 13 of the 28 rules. Candidate counts are not prevalence estimates and must be independently adjudicated before publication.
 

@@ -96,3 +96,93 @@ No citation was fabricated. The two most suspicious identifiers — arXiv:2608.2
 ### Bottom line of this pass
 
 No peer-reviewed, configuration-level, LLM-serving-specific prevalence study with reference labels was found; the study's core contribution survives, narrower. The full database systematic review (with hit counts) remains a pre-submission step.
+
+---
+
+## Database pass — partial (ACM DL + IEEE Xplore), 2026-11-12
+
+**Run:** Thursday 2026-11-12, 21:03–21:04 PT (2026-11-13 05:03–05:04 UTC), live browser, no sign-in, nothing downloaded. Counts are the totals each site displayed at that time; they may change as the databases update. First-page titles inspected for each query; no title was a directly on-topic, configuration-level prevalence study of LLM-serving deployments on Kubernetes.
+
+| # | Database | Query as entered | URL | Hits |
+|---|---|---|---|---|
+| D1 | ACM Digital Library (All Fields) | `"LLM serving" Kubernetes security` | https://dl.acm.org/action/doSearch?AllField=%22LLM+serving%22+Kubernetes+security | **74** |
+| D2 | ACM Digital Library (All Fields) | `KServe OR LLMInferenceService Helm chart security` | https://dl.acm.org/action/doSearch?AllField=KServe+OR+LLMInferenceService+Helm+chart+security | **32** (see parsing caveat) |
+| D3 | IEEE Xplore | `"LLM serving" Kubernetes security` | https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=%22LLM%20serving%22%20Kubernetes%20security&highlight=true&returnType=SEARCH&matchPubs=true&rowsPerPage=25 | **0** |
+| D4 | IEEE Xplore | `KServe Helm chart security` | https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=KServe%20Helm%20chart%20security&highlight=true&returnType=SEARCH&matchPubs=true&rowsPerPage=25 | **0** |
+
+**D1 detail (74):** site text "74 Results for: [All: "llm serving"] AND [All: kubernetes security]", "Showing 1 – 20 of 74 Results". Scope shown: "The ACM Full-Text Collection (863,072 records)". Closest first-page titles: "FlexPipe: Adapting Dynamic LLM Serving Through Inflight Pipeline Refactoring in Fragmented Serverless Clusters" (Apr 2026); "Multi-tenant Kubernetes Use Cases for AI, Secure Computing and Data Services, and More" (Oct 2026) — closest to topic, on multi-tenant Kubernetes/AI and secure computing, not manifest configuration prevalence; "Anomaly-Aware Resource Scheduling in LLM Inference & Serving" (Sep 2026). A Cloudflare "Verify you are human" check appeared and was cleared with one click; no sign-in.
+
+**D2 detail (32) — parsing caveat:** ACM interpreted the query as `[All: kserve] OR [All: llminferenceservice helm chart security]`, not as a grouped OR of the two product names with the remaining terms applied to both — so the 32 is not a clean count for the intended grouped query, and the first page includes clearly off-topic hits (e.g. a campus-football teaching-quality paper). Closest on page: "Evaluating Kubernetes Performance for GenAI Inference: From Automatic Speech Recognition to LLM Summ…" (May 2026) — performance, not Helm/KServe/security configuration. **A re-run with properly grouped terms is still needed before citing D2 as a clean count.**
+
+**D3/D4 detail (0/0):** IEEE displayed "No results found" for both exact queries as entered. Zero here means no IEEE Xplore record matched those exact strings — it does not prove no IEEE paper touches the broader topic under different wording (e.g. without the "LLM serving" phrase or without "KServe" in indexed fields). Broader IEEE variants remain unrun.
+
+**What this supports:** across ACM (74 + 32, first pages screened) and IEEE (0 + 0), no directly on-topic rival — a peer-reviewed, configuration-level prevalence study of LLM-serving security on Kubernetes — surfaced. Consistent with the 2026-11-11 expansion pass bottom line; it strengthens, but does not by itself close, the novelty claim.
+
+**Still open for the full database pass:** (a) clean re-run of D2 with grouped terms; (b) SpringerLink, USENIX proceedings, and arXiv direct searches with hit counts (per "Next systematic-review steps" above); (c) broader IEEE variants; (d) folding the counts into `docs/RELATED_WORK_AND_NOVELTY.md` §7 and the manuscript's methods/limitations — manuscript untouched by this entry.
+
+---
+
+## Database pass — continuation, 2026-11-13
+
+**Run:** Friday 2026-11-13, ~09:13–09:18 PT, direct site searches (text fetch)
+plus live-browser recovery where the text fetch was blocked; no sign-in,
+nothing downloaded. Counts are the totals each site displayed at that time.
+First-page titles inspected for each query; no title was a directly on-topic,
+configuration-level prevalence study of LLM-serving deployments on Kubernetes.
+This closes items (a), (b), and (c) above except the USENIX hit count (see U1).
+
+| # | Database | Query as entered | URL | Hits |
+|---|---|---|---|---|
+| D2r | ACM Digital Library (All Fields) | `(KServe OR LLMInferenceService) Helm chart security` (grouped re-run of D2) | https://dl.acm.org/action/doSearch?AllField=%28KServe+OR+LLMInferenceService%29+Helm+chart+security | **8** |
+| S1 | SpringerLink | `"LLM serving" Kubernetes security` | https://link.springer.com/search?query=%22LLM+serving%22+Kubernetes+security | **13** |
+| S2 | SpringerLink | `KServe Helm chart security` | https://link.springer.com/search?query=KServe+Helm+chart+security | **4** |
+| A1 | arXiv (all fields) | `"LLM serving" Kubernetes security` | https://arxiv.org/search/?query=%22LLM+serving%22+Kubernetes+security&searchtype=all | **0** |
+| A2 | arXiv (all fields) | `KServe Helm chart security` | https://arxiv.org/search/?query=KServe+Helm+chart+security&searchtype=all | **0** |
+| I1 | IEEE Xplore | `"LLM inference" Kubernetes security` (broader variant of D3) | https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=%22LLM%20inference%22%20Kubernetes%20security | **0** |
+| U1 | USENIX site search | `LLM serving Kubernetes security` | https://www.usenix.org/search?search=LLM%20serving%20Kubernetes%20security | count not rendered (see note) |
+
+**D2r detail (8):** clean grouped count — ACM parsed it as
+`[[All: kserve] OR [All: llminferenceservice]] AND [All: helm chart security]`.
+Only the first hit is an individual paper: "SuperSONIC: Cloud-Native
+Infrastructure for ML Inferencing" (PEARC '25, DOI 10.1145/3708035.3736049) —
+infrastructure for ML inference, not Helm-chart security configuration
+prevalence. The other 7 are proceedings volumes. Text fetch was 403; recovered
+via live browser, which first hit a Cloudflare human check (not cleared after
+two clicks) and then loaded the results in a fresh browser tab. No sign-in.
+
+**S1 detail (13):** mostly book chapters on LLM security/deployment generally
+(e.g. "AI Cybersecurity for Tackling LLM Security", "Designing and Deploying
+LLMs for Enterprise Use"). No Kubernetes manifest or Helm-chart configuration
+prevalence study.
+
+**S2 detail (4):** all off-topic book chapters (Kubernetes certification
+career guide, microservice fault prediction, SAP AI platform, DevOps tools).
+No KServe/Helm security configuration study.
+
+**A1/A2 detail (0/0):** arXiv search returned "produced no results" for both
+exact queries. Zero means no arXiv record matched those exact strings — it
+does not prove no preprint touches the broader topic under different wording.
+
+**I1 detail (0):** IEEE Xplore displayed "No results found for 'LLM
+inference' Kubernetes security". Text fetch was rejected (HTTP 418);
+recovered via live browser, which loaded the page normally, no sign-in.
+
+**U1 detail (inconclusive count):** the USENIX site-search page returned only
+navigation in the text fetch (results are JS-rendered, no count exposed). A
+`site:usenix.org` web search for the same terms surfaced no on-topic paper;
+closest hit was a SREcon26 talk on multi-tenant Kubernetes with Kyverno
+(not LLM serving, not configuration prevalence). Treat the USENIX leg as a
+negative title screen with no hit count, not a counted database query.
+
+**What this supports:** across ACM (74 + 8 clean), SpringerLink (13 + 4),
+arXiv (0 + 0), IEEE Xplore (0 + 0 + 0 broader), and a USENIX title screen, no
+directly on-topic rival — a peer-reviewed, configuration-level prevalence
+study of LLM-serving security on Kubernetes — surfaced. Consistent with the
+2026-11-11 expansion pass and the 2026-11-12 partial pass; the novelty claim
+holds, narrower as re-anchored against Sorami 2026.
+
+**Still open:** (d) folding the counts into
+`docs/RELATED_WORK_AND_NOVELTY.md` §7 and the manuscript's
+methods/limitations — manuscript untouched by this entry. That is the last
+remaining pre-submission literature item; it is a short edit for the author
+(Girish) to approve when packaging the manuscript.
