@@ -58,7 +58,7 @@ jobs:
       - name: Build resource-level eligibility review queue
         run: python scripts/build_workload_inventory.py --out-dir results/ci-generated
 
-      - name: Evaluate against pre-adjudication author-validated labels
+      - name: Evaluate against original AI-assisted comparator
         run: |
           python scripts/evaluate_scanner.py \
             --labels results/labels/reviewer_AI1_full.csv \
@@ -66,7 +66,7 @@ jobs:
             --inventory results/corpus_inventory.jsonl \
             --output-dir results/ci-analysis/pre-adjudication
 
-      - name: Evaluate against frozen author-adjudicated labels
+      - name: Evaluate against frozen v2 reference (scanner-visible sensitivity)
         run: |
           python scripts/evaluate_scanner.py \
             --labels results/labels/reference_labels_author_validated_v2.csv \
