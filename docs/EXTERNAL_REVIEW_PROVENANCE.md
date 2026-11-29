@@ -32,3 +32,9 @@ Acceptable provisional wording:
 ## Evidence-to-claim gate
 
 Do not upgrade this claim until reviewer-generated or contemporaneous documentation supports it. A retrospective author statement can establish the author's report, but cannot substitute for a recorded audit trail. Preserve original review evidence, and document any later adjudications without retroactively rewriting frozen labels.
+
+## Retrospective author clarification — 2026-11-28
+
+The author reports that the second reviewer was a software engineer with relevant Kubernetes or cloud infrastructure experience, reviewed the final v2 labels and methodology one day after the author's validation, and confirmed the existing labels without requiring changes. The author explicitly corrected an earlier account suggesting a reviewer-driven correction. Do not attribute the November 11 scanner-visible adjudications or the separate RES-02 guide amendment to this reviewer. No post-freeze label edits are reported.
+
+This is a retrospective author report, not a reviewer-generated attestation. The exact calendar date, inspected file digest and guide version, evidence access, review procedure, independence/conflicts and contemporaneous record remain unverified. Confirmation without changes does not establish a measured agreement rate or absence of all discussion. No frozen inputs are changed by this record.
