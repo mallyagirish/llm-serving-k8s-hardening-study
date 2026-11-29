@@ -16,7 +16,7 @@ This branch prepares the existing study for peer review. Do not alter frozen cor
 ### Gate 1: provenance and reproducibility
 - [ ] Capture precise frozen v2 label path, SHA-256, rule-guide version, source lockfile revision, and analysis script commit.
 - [ ] Re-run corpus validation, reference label counts, scanner evaluation and project-cluster bootstrap on the frozen inputs. Save command log, versions, hashes and output checksums.
-- [ ] Confirm the pre-adjudication comparator truly corresponds to author-validated labels, rather than an unreviewed AI draft; resolve any mismatch in protocol instructions.
+- [ ] Document the pre-adjudication comparator's actual validation chronology if evidence is available. Until then, retain the original AI-assisted comparator designation throughout the protocol, manuscript and generated reports; do not require or infer author validation of that comparator. This does not waive verification of the frozen v2 reference or external review provenance.
 - [ ] Record independent review date, reviewer expertise/independence, exactly what evidence was inspected, any challenged rows, and resolutions. Obtain reviewer-generated documentation where available. Do not invent missing records or backdate them.
 - [ ] Preserve pre- and post-adjudication datasets separately.
 
