@@ -1,0 +1,18 @@
+\begin{frontmatter}
+\title{Security-Relevant Configuration Patterns in Public Kubernetes-Based LLM Inference Stacks: A Reproducible Empirical Study}
+\author{Girish Mallya}
+\affiliation{organization={Independent Researcher},
+            city={Bellevue},
+            state={WA},
+            country={USA}}
+\begin{abstract}
+Kubernetes is a common substrate for large language model (LLM) inference, combining model-serving containers with gateways, GPU resources, and model caches. Security guidance spans generic workload hardening and inference-specific concerns, but their presence in published deployment configurations is not well characterized. We present a reproducible empirical study of security-relevant configuration patterns in Kubernetes-based LLM inference artifacts.
+
+From a pinned corpus of 202 configuration bundles drawn from 27 sources, we identified 105 primary bundles containing in-scope LLM inference workloads across 10 upstream project clusters. We defined 28 rules covering authentication, networking, secrets and RBAC, GPU isolation, workload hardening, model storage, resource management, and observability, and assessed each bundle against each rule, yielding 2,940 bundle-rule labels in four outcomes: PRESENT, ABSENT, uncertain (U), not applicable (NA). Labels come from AI-assisted classification with author validation — an AI-assisted, author-validated reference set, not independently double-annotated ground truth.
+
+The frozen set contains 647 PRESENT, 738 ABSENT, 697 U, and 858 NA labels; uncertainty is 23.71% of all labels. Three authentication rules were non-estimable from static artifacts for nearly all bundles: all 80 assessable bundles lacked a NetworkPolicy selecting the inference workload, and all 22 assessable scaled bundles lacked a matching PodDisruptionBudget. A conservative scanner implementing 13 rules reached 99.80% precision, 99.39% recall, and 99.59% F1 against pre-adjudication labels over 989 assessable units. The study contributes a pinned corpus and an evidence-oriented 28-rule framework making applicability and uncertainty explicit. Results describe a selected public corpus, not production deployment security or proof of exploitability.
+\end{abstract}
+\begin{keyword}
+Kubernetes \sep LLM inference \sep configuration security \sep Helm \sep empirical study \sep security misconfiguration
+\end{keyword}
+\end{frontmatter}
